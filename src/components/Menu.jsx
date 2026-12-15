@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu as IconoMenu, X } from 'lucide-react'
-import { contacto } from '../data/contacto'
+import { linkWhatsapp } from '../utils/whatsapp'
 import './Menu.css'
 
 const enlaces = [
@@ -9,11 +9,6 @@ const enlaces = [
   { href: '#planes', texto: 'Planes' },
   { href: '#preguntas', texto: 'Preguntas' },
 ]
-
-const mensaje = encodeURIComponent('Hola! Quiero consultar por una invitación digital')
-const linkWhatsapp = contacto.whatsapp.numero
-  ? `${contacto.whatsapp.link}?text=${mensaje}`
-  : '#'
 
 function Menu() {
   const [abierto, setAbierto] = useState(false)
@@ -96,7 +91,7 @@ function Menu() {
             </ul>
             <a
               className="boton menu__cta"
-              href={linkWhatsapp}
+              href={linkWhatsapp()}
               target="_blank"
               rel="noopener"
               onClick={cerrar}
