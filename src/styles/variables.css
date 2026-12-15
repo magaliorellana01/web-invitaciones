@@ -47,3 +47,9 @@
   /* Foco */
   --foco-anillo: 3px;
 }
+
+:root {
+  /* Sombra suave del menú (color-texto al 10 %) */
+  --sombra-menu: 0 2px 14px color-mix(in srgb, var(--color-texto) 10%, transparent);
+  --linea-fina: color-mix(in srgb, var(--color-detalle) 30%, transparent);
+}
