@@ -5,7 +5,7 @@ import './Menu.css'
 
 const enlaces = [
   { href: '#modelos', texto: 'Modelos' },
-  { href: '#incluye', texto: 'Qué incluye' },
+  { href: '#beneficios', texto: 'Beneficios' },
   { href: '#planes', texto: 'Planes' },
   { href: '#preguntas', texto: 'Preguntas' },
 ]

@@ -1,6 +1,7 @@
 import Menu from './components/Menu'
 import Hero from './components/Hero'
 import Modelos from './components/Modelos'
+import Beneficios from './components/Beneficios'
 
 function App() {
   return (
@@ -9,15 +10,11 @@ function App() {
       <main id="contenido">
         <Hero />
         <Modelos />
+        <Beneficios />
         {/*
-          Orden previsto de secciones (se agregan en tareas siguientes):
-          1. Hero (listo)
-          2. Modelos (#modelos) (listo)
-          3. Qué incluye (#incluye)
-          4. Planes (#planes)
-          5. Preguntas frecuentes (#preguntas)
-          6. Contacto
-          7. Pie de página
+          Orden previsto de lo que falta:
+          Cómo funciona, Planes (#planes), Preguntas frecuentes (#preguntas),
+          Llamado final, Footer
         */}
       </main>
     </>
