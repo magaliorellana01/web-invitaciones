@@ -1,4 +1,8 @@
 // Fuente única de precios y textos de planes. Los componentes leen de acá.
+// Pago en cuotas: el precio base es por transferencia o efectivo.
+export const CUOTAS = 3
+export const RECARGO_CUOTAS = 0.3
+
 export const planes = [
   {
     id: 'estandar',
@@ -62,3 +66,12 @@ export const formatearPrecio = (valor) =>
   })
     .format(valor)
     .replace(/\s/g, '')
+
+// Valor de cada cuota: precio × (1 + recargo) / cuotas, redondeado SIEMPRE hacia arriba a la centena.
+// (se redondea el ruido de coma flotante antes del ceil para no pasarse una centena de más)
+export const valorCuota = (precio) => {
+  const porCuota = (precio * (1 + RECARGO_CUOTAS)) / CUOTAS
+  return Math.ceil(Math.round((porCuota / 100) * 1e6) / 1e6) * 100
+}
+
+export const totalEnCuotas = (precio) => valorCuota(precio) * CUOTAS

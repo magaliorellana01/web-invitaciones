@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import { planes, formatearPrecio } from '../data/planes'
+import { planes, formatearPrecio, valorCuota, totalEnCuotas, CUOTAS } from '../data/planes'
 import { useAparecer } from '../hooks/useAparecer'
 import { linkWhatsapp } from '../utils/whatsapp'
 import './Planes.css'
@@ -8,13 +8,13 @@ function Planes() {
   const ref = useAparecer()
 
   return (
-    <section id="planes" className="seccion seccion--alterna">
+    <section id="planes" className="seccion">
       <div className="contenedor">
         <div className="planes__cabecera">
           <p className="etiqueta">Planes</p>
           <h2>Elegí tu plan</h2>
           <p className="planes__intro">
-            Pago único, sin mensualidades. Precios en pesos argentinos.
+            Pago único, sin mensualidades. Precios en pesos argentinos, por transferencia o en cuotas.
           </p>
         </div>
 
@@ -30,7 +30,18 @@ function Planes() {
               >
                 {plan.masElegido && <span className="planes__pildora">Más elegido</span>}
                 <h3>{plan.nombre}</h3>
-                <p className="planes__precio">{precio}</p>
+                <div className="planes__precios">
+                  <p className="planes__precio">{precio}</p>
+                  <p className="planes__medio">por transferencia o efectivo</p>
+                  <div className="planes__cuotas">
+                    <p>
+                      o {CUOTAS} cuotas fijas de {formatearPrecio(valorCuota(plan.precio))}
+                    </p>
+                    <p className="planes__total">
+                      Total en cuotas: {formatearPrecio(totalEnCuotas(plan.precio))}
+                    </p>
+                  </div>
+                </div>
                 <ul className="planes__lista">
                   {plan.incluye.map((item) => (
                     <li key={item}>
@@ -51,6 +62,11 @@ function Planes() {
             )
           })}
         </div>
+
+        <p className="planes__nota">
+          Las cuotas tienen un recargo. Medios de pago: transferencia, efectivo o tarjeta en{' '}
+          {CUOTAS} cuotas fijas.
+        </p>
       </div>
     </section>
   )

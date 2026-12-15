@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "test": "node scripts/test-planes.mjs"
   },
   "description": "Web para vender invitaciones digitales de OESTACK. Va en `invitaciones.oestack.com`. Stack: React + Vite (JavaScript), lucide-react, oxlint.",
   "main": "vite.config.js",

@@ -44,6 +44,37 @@
   color: var(--color-texto);
 }
 
+.planes__precios {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+}
+
+.planes__medio {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.planes__cuotas {
+  margin-top: var(--espacio-4);
+  padding-top: var(--espacio-4);
+  border-top: 1px solid var(--linea-fina);
+  font-size: 0.9rem;
+}
+
+.planes__total {
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
+
+.planes__nota {
+  max-width: 40rem;
+  margin: var(--espacio-12) auto 0;
+  font-size: var(--texto-sm);
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
 .planes__lista {
   display: flex;
   flex-direction: column;
@@ -78,6 +109,15 @@
 .planes__tarjeta--elegida .planes__precio,
 .planes__tarjeta--elegida .planes__lista {
   color: var(--color-blanco);
+}
+
+.planes__tarjeta--elegida .planes__medio,
+.planes__tarjeta--elegida .planes__total {
+  color: var(--color-lavanda);
+}
+
+.planes__tarjeta--elegida .planes__cuotas {
+  border-top-color: color-mix(in srgb, var(--color-lavanda) 30%, transparent);
 }
 
 .planes__tarjeta--elegida .planes__lista svg {
