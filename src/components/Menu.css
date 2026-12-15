@@ -1,5 +1,5 @@
 html {
-  scroll-padding-top: 5rem; /* que el menú fijo no tape los anclas */
+  scroll-padding-top: 6rem; /* que el menú fijo no tape los anclas */
 }
 
 .saltar {
@@ -37,10 +37,14 @@ html {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 4rem;
+  min-height: 4.75rem;
 }
 
 .menu__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  line-height: 1;
   font-family: var(--fuente-titulo);
   font-size: 1.5rem;
   font-weight: 500;
@@ -48,6 +52,11 @@ html {
   color: var(--color-texto);
   text-decoration: none;
   white-space: nowrap;
+}
+
+.menu__logo-img {
+  width: auto;
+  height: 36px; /* celular: logo de pilas */
 }
 
 .menu__logo em {
@@ -117,6 +126,10 @@ html {
 }
 
 @media (min-width: 900px) {
+  .menu__logo-img {
+    height: 46px; /* escritorio: logo completo */
+  }
+
   .menu__toggle {
     display: none;
   }
@@ -140,6 +153,7 @@ html {
 
   .menu__links {
     display: flex;
+    align-items: center;
     gap: var(--espacio-8);
     margin-inline: auto;
   }

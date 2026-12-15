@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu as IconoMenu, X } from 'lucide-react'
 import { linkWhatsapp } from '../utils/whatsapp'
+import logoCompleto from '../assets/logo-png.png'
+import logoPilas from '../assets/pilas-png.png'
 import './Menu.css'
 
 const enlaces = [
@@ -64,7 +66,11 @@ function Menu() {
       >
         <div className="contenedor menu__interno">
           <a className="menu__logo" href="#" onClick={cerrar} aria-label="OESTACK invitaciones, ir al inicio">
-            OESTACK<em> · invitaciones</em>
+            <picture>
+              <source media="(min-width: 900px)" srcSet={logoCompleto} />
+              <img className="menu__logo-img" src={logoPilas} alt="" />
+            </picture>
+            <em>· invitaciones</em>
           </a>
 
           <button
