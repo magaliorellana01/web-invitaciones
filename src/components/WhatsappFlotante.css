@@ -1,0 +1,46 @@
+.wa-flotante {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 90; /* debajo del menú (100), así el panel abierto lo tapa */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-acento);
+  color: var(--color-blanco);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-texto) 25%, transparent);
+  /* Oculto: sin foco ni clics */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s, background-color 0.2s, visibility 0s linear 0.2s;
+}
+
+.wa-flotante--visible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.2s, transform 0.2s, background-color 0.2s, visibility 0s;
+}
+
+.wa-flotante:hover,
+.wa-flotante:focus-visible {
+  background: color-mix(in srgb, var(--color-acento) 80%, var(--color-texto));
+}
+
+@media (min-width: 900px) {
+  .wa-flotante {
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-flotante,
+  .wa-flotante--visible {
+    transition: none;
+  }
+}

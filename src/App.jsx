@@ -4,6 +4,8 @@ import Modelos from './components/Modelos'
 import Beneficios from './components/Beneficios'
 import Planes from './components/Planes'
 import Preguntas from './components/Preguntas'
+import LlamadoFinal from './components/LlamadoFinal'
+import WhatsappFlotante from './components/WhatsappFlotante'
 
 function App() {
   return (
@@ -15,11 +17,12 @@ function App() {
         <Beneficios />
         <Planes />
         <Preguntas />
+        <LlamadoFinal />
         {/*
-          Orden previsto de lo que falta:
-          Llamado final, Footer
+          Pendiente: Footer
         */}
       </main>
+      <WhatsappFlotante />
     </>
   )
 }

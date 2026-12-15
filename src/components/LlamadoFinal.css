@@ -1,0 +1,34 @@
+.llamado {
+  background: var(--color-lavanda);
+  padding-block: calc(var(--espacio-seccion) * 1.2);
+}
+
+.llamado__interno {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-6);
+  max-width: 640px;
+  text-align: center;
+}
+
+.llamado__texto {
+  font-size: var(--texto-lg);
+  color: var(--color-texto);
+}
+
+.llamado__boton {
+  padding: 1.05rem 2.25rem;
+  font-size: var(--texto-base);
+}
+
+.llamado__mail {
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+}
+
+.llamado__mail a {
+  font-weight: 500;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
