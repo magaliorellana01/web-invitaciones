@@ -1,0 +1,133 @@
+.pie {
+  /* extra abajo en celular para que el botón flotante no tape el final */
+  padding: var(--espacio-16) 0 calc(var(--espacio-24) + env(safe-area-inset-bottom));
+  background: var(--color-texto);
+  color: var(--color-blanco);
+}
+
+.pie__grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-12) var(--espacio-8);
+}
+
+.pie__marca,
+.pie__contacto {
+  grid-column: 1 / -1;
+}
+
+.pie__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  font-family: var(--fuente-titulo);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.pie__logo-img {
+  width: auto;
+  height: 72px;
+}
+
+.pie__logo em {
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--color-lavanda);
+}
+
+.pie__lema {
+  max-width: 22rem;
+  margin-top: var(--espacio-6);
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--color-blanco) 85%, transparent);
+}
+
+.pie__titulo {
+  margin-bottom: var(--espacio-4);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-xs);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-lavanda);
+}
+
+.pie ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.pie a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--color-blanco) 85%, transparent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.pie a.pie__mail {
+  font-size: 0.9rem;
+  white-space: nowrap; /* el mail nunca se corta en dos líneas */
+}
+
+.pie a svg {
+  flex: none;
+}
+
+.pie a:hover,
+.pie a:focus-visible {
+  color: var(--color-lavanda);
+}
+
+.pie a:focus-visible {
+  outline-color: var(--color-lavanda);
+}
+
+.pie__base {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-12);
+  padding-top: var(--espacio-6);
+  border-top: 1px solid color-mix(in srgb, var(--color-lavanda) 25%, transparent);
+  font-size: var(--texto-sm);
+  text-align: center;
+  color: color-mix(in srgb, var(--color-blanco) 85%, transparent);
+}
+
+@media (min-width: 900px) {
+  .pie {
+    padding-bottom: var(--espacio-12);
+  }
+
+  .pie__grilla {
+    grid-template-columns: 1.6fr 1fr 1fr 1.4fr; /* Contacto más ancha para que entre el mail */
+  }
+
+  .pie__marca,
+  .pie__contacto {
+    grid-column: auto;
+  }
+
+  .pie__lema {
+    margin-top: var(--espacio-3);
+  }
+
+  .pie a.pie__mail {
+    font-size: clamp(0.72rem, 1.25vw, 0.95rem);
+  }
+
+  .pie__base {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}

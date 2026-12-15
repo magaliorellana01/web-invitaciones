@@ -5,6 +5,7 @@ import Beneficios from './components/Beneficios'
 import Planes from './components/Planes'
 import Preguntas from './components/Preguntas'
 import LlamadoFinal from './components/LlamadoFinal'
+import Footer from './components/Footer'
 import WhatsappFlotante from './components/WhatsappFlotante'
 
 function App() {
@@ -18,10 +19,8 @@ function App() {
         <Planes />
         <Preguntas />
         <LlamadoFinal />
-        {/*
-          Pendiente: Footer
-        */}
       </main>
+      <Footer />
       <WhatsappFlotante />
     </>
   )

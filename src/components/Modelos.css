@@ -13,29 +13,16 @@
 
 .modelos__tabs {
   display: flex;
-  gap: var(--espacio-3);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-2);
   margin-top: var(--espacio-8);
-  padding: var(--espacio-1) var(--ancho-gutter);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.modelos__tabs::-webkit-scrollbar {
-  display: none;
-}
-
-/* Centra si entran, permite deslizar desde el borde si no */
-.modelos__tabs > :first-child {
-  margin-left: auto;
-}
-
-.modelos__tabs > :last-child {
-  margin-right: auto;
+  padding-inline: var(--ancho-gutter);
 }
 
 .modelos__tab {
   flex: none;
-  padding: 0.65rem 1.4rem;
+  padding: 0.6rem 1.2rem;
   border: 1px solid var(--color-detalle);
   border-radius: var(--radio-boton);
   background: transparent;
