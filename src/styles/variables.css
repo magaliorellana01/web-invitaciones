@@ -1,0 +1,49 @@
+:root {
+  /* Paleta */
+  --color-fondo: #faf8fc;
+  --color-seccion: #eee8f5;
+  --color-lavanda: #d9cde9;
+  --color-lila: #b8a8d4;
+  --color-rosa: #f2d7dc;
+  --color-detalle: #8a76a8; /* solo bordes, íconos y filetes, nunca texto */
+  --color-acento: #75619a; /* botones y textos de acento */
+  --color-texto: #3e3650;
+  --color-texto-suave: #5e5470;
+  --color-blanco: #ffffff;
+
+  /* Tipografía */
+  --fuente-titulo: 'Cormorant Garamond', Georgia, serif;
+  --fuente-texto: 'Jost', system-ui, sans-serif;
+
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.5rem;
+  --titulo-h3: clamp(1.5rem, 3vw, 1.875rem);
+  --titulo-h2: clamp(2rem, 5vw, 3.25rem);
+  --titulo-h1: clamp(2.75rem, 8vw, 5rem);
+
+  /* Espaciados */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-6: 1.5rem;
+  --espacio-8: 2rem;
+  --espacio-12: 3rem;
+  --espacio-16: 4rem;
+  --espacio-24: 6rem;
+  --espacio-seccion: clamp(4rem, 9vw, 7rem);
+
+  /* Radios */
+  --radio-boton: 999px;
+  --radio-tarjeta: 22px;
+
+  /* Layout */
+  --ancho-max: 1200px;
+  --ancho-gutter: clamp(1.25rem, 5vw, 2rem);
+
+  /* Foco */
+  --foco-anillo: 3px;
+}
