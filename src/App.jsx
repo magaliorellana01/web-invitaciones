@@ -1,18 +1,22 @@
+import Menu from './components/Menu'
+
 function App() {
   return (
-    <main>
-      {/*
-        Orden previsto de secciones (se agregan en tareas siguientes):
-        1. Menú / encabezado
-        2. Hero
-        3. Modelos (por tipo de evento)
-        4. Cómo funciona
-        5. Planes
-        6. Preguntas frecuentes
-        7. Contacto
-        8. Pie de página
-      */}
-    </main>
+    <>
+      <Menu />
+      <main id="contenido">
+        {/*
+          Orden previsto de secciones (se agregan en tareas siguientes):
+          1. Hero
+          2. Modelos (#modelos)
+          3. Qué incluye (#incluye)
+          4. Planes (#planes)
+          5. Preguntas frecuentes (#preguntas)
+          6. Contacto
+          7. Pie de página
+        */}
+      </main>
+    </>
   )
 }
 

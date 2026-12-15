@@ -1,35 +1,14 @@
-// Tipos de evento y sus modelos de demo. Reemplazar los "#" por los links reales.
+// Tipos de evento. Cada uno tiene exactamente 3 modelos, uno por plan (ids de planes.js).
+// Reemplazar los "#" por los links de demo reales.
+const modelos = () => [
+  { id: 'estandar', demo: '#' },
+  { id: 'premium', demo: '#' },
+  { id: 'pro', demo: '#' },
+]
+
 export const eventos = [
-  {
-    id: 'casamiento',
-    nombre: 'Casamientos',
-    modelos: [
-      { id: 'casamiento-1', nombre: 'Modelo 1', demo: '#' },
-      { id: 'casamiento-2', nombre: 'Modelo 2', demo: '#' },
-    ],
-  },
-  {
-    id: 'quince',
-    nombre: '15 años',
-    modelos: [
-      { id: 'quince-1', nombre: 'Modelo 1', demo: '#' },
-      { id: 'quince-2', nombre: 'Modelo 2', demo: '#' },
-    ],
-  },
-  {
-    id: 'infantil',
-    nombre: 'Infantiles',
-    modelos: [
-      { id: 'infantil-1', nombre: 'Modelo 1', demo: '#' },
-      { id: 'infantil-2', nombre: 'Modelo 2', demo: '#' },
-    ],
-  },
-  {
-    id: 'cumpleanos',
-    nombre: 'Cumpleaños',
-    modelos: [
-      { id: 'cumpleanos-1', nombre: 'Modelo 1', demo: '#' },
-      { id: 'cumpleanos-2', nombre: 'Modelo 2', demo: '#' },
-    ],
-  },
+  { id: 'casamiento', nombre: 'Casamientos', modelos: modelos() },
+  { id: 'quince', nombre: '15 años', modelos: modelos() },
+  { id: 'infantil', nombre: 'Infantiles', modelos: modelos() },
+  { id: 'cumpleanos', nombre: 'Cumpleaños', modelos: modelos() },
 ]
