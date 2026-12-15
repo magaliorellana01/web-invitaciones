@@ -6,12 +6,14 @@ export const planes = [
     precio: 30000,
     moneda: 'ARS',
     masElegido: false,
-    descripcion: 'Lo esencial para una invitación linda y funcional.',
+    descripcion: 'Lo esencial, simple y lindo',
     incluye: [
-      'Diseño a partir de un modelo a elección',
-      'Fecha, hora y lugar del evento',
-      'Link para compartir por WhatsApp',
-      'Botón de ubicación en el mapa',
+      'Hasta 5 secciones',
+      'Diseño personalizado',
+      'Confirmación de asistencia por WhatsApp',
+      'Ubicación con Google Maps',
+      'Adaptable a celulares y computadoras',
+      'Link para compartir',
     ],
   },
   {
@@ -20,13 +22,16 @@ export const planes = [
     precio: 50000,
     moneda: 'ARS',
     masElegido: true,
-    descripcion: 'El equilibrio ideal entre detalle y practicidad.',
+    descripcion: 'Fotos, música y cuenta regresiva',
     incluye: [
-      'Todo lo del plan Estándar',
-      'Confirmación de asistencia por WhatsApp',
-      'Cuenta regresiva al evento',
+      'Todo lo del Estándar',
+      'Hasta 8 secciones',
+      'Cuenta regresiva',
       'Galería de fotos',
-      'Música de fondo',
+      'Botón para agendar en el calendario',
+      'Música de fondo con control',
+      'Animaciones suaves',
+      'Links a playlist e Instagram',
     ],
   },
   {
@@ -35,20 +40,25 @@ export const planes = [
     precio: 70000,
     moneda: 'ARS',
     masElegido: false,
-    descripcion: 'La experiencia más completa y personalizada.',
+    descripcion: 'Personalizada para cada invitado',
     incluye: [
-      'Todo lo del plan Premium',
-      'Diseño personalizado a tu estilo',
-      'Lista de regalos o datos para transferencia',
-      'Sección de código de vestimenta y tips',
-      'Prioridad en los tiempos de entrega',
+      'Todo lo del Premium',
+      'Tarjeta con el nombre de cada invitado',
+      'Formulario de confirmación (menú, mensaje y canción)',
+      'Panel de invitados y confirmaciones',
+      'Cronograma, hospedaje y buscador de mesa',
+      'Regalo en dinero con pasarela de pagos',
+      'Álbum de fotos por QR',
     ],
   },
 ]
 
+// Ej.: 30000 -> "$30.000"
 export const formatearPrecio = (valor) =>
   new Intl.NumberFormat('es-AR', {
     style: 'currency',
     currency: 'ARS',
     maximumFractionDigits: 0,
-  }).format(valor)
+  })
+    .format(valor)
+    .replace(/\s/g, '')

@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import Modelos from './components/Modelos'
 import Beneficios from './components/Beneficios'
 import ComoFunciona from './components/ComoFunciona'
+import Planes from './components/Planes'
 
 function App() {
   return (
@@ -13,9 +14,10 @@ function App() {
         <Modelos />
         <Beneficios />
         <ComoFunciona />
+        <Planes />
         {/*
           Orden previsto de lo que falta:
-          Planes (#planes), Preguntas frecuentes (#preguntas),
+          Preguntas frecuentes (#preguntas),
           Llamado final, Footer
         */}
       </main>
