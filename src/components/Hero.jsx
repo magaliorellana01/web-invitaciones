@@ -2,70 +2,54 @@ import { useEffect, useState } from 'react'
 import { linkWhatsapp } from '../utils/whatsapp'
 import './Hero.css'
 
-// 'placeholder' | 'imagen' | 'video'
-// imagen: requiere public/hero/hero.jpg — video: requiere public/hero/hero.mp4 y hero.jpg (poster)
-const HERO_MEDIA = 'placeholder'
+const SIN_MOVIMIENTO = '(prefers-reduced-motion: reduce)'
 
-const consultaReducida = '(prefers-reduced-motion: reduce)'
+// El video de fondo se monta recién cuando la página terminó de cargar (para no competir con
+// el texto), y no se monta con "reducir movimiento" ni con ahorro de datos.
+function useVideoDeFondo() {
+  const [listo, setListo] = useState(false)
 
-function useMovimientoReducido() {
-  const [reducido, setReducido] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia(consultaReducida).matches,
-  )
   useEffect(() => {
-    const mq = window.matchMedia(consultaReducida)
-    const alCambiar = (e) => setReducido(e.matches)
+    const ahorro = navigator.connection?.saveData
+    if (ahorro || window.matchMedia(SIN_MOVIMIENTO).matches) return
+
+    const mq = window.matchMedia(SIN_MOVIMIENTO)
+    const alCambiar = (e) => e.matches && setListo(false)
     mq.addEventListener('change', alCambiar)
-    return () => mq.removeEventListener('change', alCambiar)
+
+    const activar = () => setListo(true)
+    if (document.readyState === 'complete') activar()
+    else window.addEventListener('load', activar, { once: true })
+
+    return () => {
+      mq.removeEventListener('change', alCambiar)
+      window.removeEventListener('load', activar)
+    }
   }, [])
-  return reducido
-}
 
-function Medio() {
-  const reducido = useMovimientoReducido()
-
-  if (HERO_MEDIA === 'video') {
-    // Con movimiento reducido se muestra solo el poster, sin reproducir ni descargar el video.
-    return reducido ? (
-      <img className="hero__media" src="/hero/hero.jpg" alt="" aria-hidden="true" />
-    ) : (
-      <video
-        className="hero__media"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/hero/hero.jpg"
-        aria-hidden="true"
-      >
-        <source src="/hero/hero.mp4" type="video/mp4" />
-      </video>
-    )
-  }
-
-  if (HERO_MEDIA === 'imagen') {
-    return (
-      <img
-        className="hero__media"
-        src="/hero/hero.jpg"
-        alt="Invitación digital de OESTACK abierta en un celular"
-        loading="eager"
-        fetchPriority="high"
-      />
-    )
-  }
-
-  return (
-    <div className="hero__media hero__placeholder">
-      <p>Acá va el video o la foto</p>
-    </div>
-  )
+  return listo
 }
 
 function Hero() {
+  const videoListo = useVideoDeFondo()
+
   return (
-    <section id="inicio" className="hero seccion--alterna">
+    <section id="inicio" className="hero">
+      {videoListo && (
+        <video
+          className="hero__video"
+          src="/hero/hero.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      )}
+      <div className="hero__velo" aria-hidden="true" />
+
       <div className="contenedor hero__interno">
         <div className="hero__texto">
           <p className="etiqueta">Invitaciones digitales</p>
@@ -87,10 +71,6 @@ function Hero() {
               Consultar por WhatsApp
             </a>
           </div>
-        </div>
-
-        <div className="hero__arco">
-          <Medio />
         </div>
       </div>
     </section>

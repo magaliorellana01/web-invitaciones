@@ -1,20 +1,42 @@
 .hero {
+  position: relative;
   display: flex;
   align-items: center;
-  padding-block: var(--espacio-12);
+  overflow: hidden;
+  min-height: 560px;
+  padding-block: var(--espacio-16);
+  background: var(--color-seccion); /* se ve mientras carga el video o si no se reproduce */
+}
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Velo plano del color de la sección + leve desenfoque: el texto siempre se lee */
+.hero__velo {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-seccion) 85%, transparent);
+  backdrop-filter: blur(3px);
 }
 
 .hero__interno {
-  display: grid;
-  gap: var(--espacio-12);
-  align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
 .hero__texto {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--espacio-6);
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .hero h1 {
@@ -24,14 +46,13 @@
 .hero__bajada {
   max-width: 34rem;
   font-size: clamp(1.15rem, 2vw, 1.25rem);
-  color: var(--color-texto-suave);
+  color: var(--color-texto);
 }
 
 .hero__botones {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-3);
-  align-self: center;
   width: min(100%, 16rem);
 }
 
@@ -39,56 +60,19 @@
   padding: 0.7rem 1.25rem;
 }
 
-.hero__arco {
-  width: 100%;
-  aspect-ratio: 1 / 0.7;
-  overflow: hidden;
-  border-radius: 140px 140px var(--radio-tarjeta) var(--radio-tarjeta);
-  background: var(--color-lavanda);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-texto) 10%, transparent);
-}
-
-.hero__media {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero__placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--espacio-6);
-  background: var(--color-lavanda);
-  text-align: center;
-  font-size: var(--texto-sm);
-  color: var(--color-texto-suave);
-}
-
 @media (min-width: 900px) {
   .hero {
     min-height: 620px;
-    padding-block: var(--espacio-16);
-  }
-
-  .hero__interno {
-    grid-template-columns: 55fr 45fr;
-    gap: var(--espacio-16);
   }
 
   .hero__botones {
     flex-direction: row;
+    justify-content: center;
     gap: var(--espacio-4);
-    align-self: flex-start;
     width: auto;
   }
 
   .hero__botones .boton {
     padding: 0.85rem 1.75rem;
-  }
-
-  .hero__arco {
-    aspect-ratio: 1 / 0.92;
-    border-radius: 260px 260px var(--radio-tarjeta) var(--radio-tarjeta);
   }
 }
