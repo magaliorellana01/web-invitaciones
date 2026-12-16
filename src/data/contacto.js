@@ -1,5 +1,7 @@
-// Datos de contacto. El número de WhatsApp viene de la variable VITE_WHATSAPP (.env).
-const whatsappNumero = import.meta.env.VITE_WHATSAPP || ''
+// Datos de contacto. Número de WhatsApp de OESTACK (con código de país, sin + ni espacios).
+// Si hace falta otro número (pruebas), se puede pisar con la variable VITE_WHATSAPP en .env.
+const WHATSAPP_OESTACK = '5491178149507'
+const whatsappNumero = import.meta.env.VITE_WHATSAPP || WHATSAPP_OESTACK
 
 export const contacto = {
   whatsapp: {
